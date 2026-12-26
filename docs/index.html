@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Basketball Store — Basketball E-Commerce</title>
+  <meta
+    name="description"
+    content="Basketball Store basketball e-commerce web application: product catalog, shopping cart, order workflows, administration panel, and PHP/MySQL backend security (interactive browser preview)."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to storefront content</a>
+
+  <!-- Primary Portfolio V3 Topbar -->
+  <div class="portfolio-topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="https://erturkeryavuz.netlify.app/" target="_blank" rel="noopener noreferrer">&larr; Back to Portfolio</a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="pf-brand">
+          <svg class="pf-brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="8" fill="#171A20" stroke="#B49A78" stroke-opacity="0.48" stroke-width="1.3" />
+            <circle cx="18" cy="18" r="9.5" fill="none" stroke="#E59866" stroke-width="1.9" />
+            <path d="M8.8 18 H27.2 M18 8.8 V27.2 M11.5 11.4 C15.2 15.2 15.2 20.8 11.5 24.6 M24.5 11.4 C20.8 15.2 20.8 20.8 24.5 24.6" fill="none" stroke="#B49A78" stroke-width="1.35" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="pf-brand-title-row">
+              <span class="pf-brand-name">Basketball Store</span>
+            </div>
+            <p class="pf-brand-sub">Basketball E-Commerce</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-actions">
+        <button type="button" class="btn-tutorial" id="btnWatchTutorial" aria-controls="tutorialDock" aria-expanded="false">
+          &#9654; Watch Tutorial
+        </button>
+        <a class="btn-pf-ghost" href="notices.html">Notices</a>
+        <a class="btn-pf-outline" href="https://github.com/erturkeryavuz/basketball-store-demo" target="_blank" rel="noopener noreferrer">
+          GitHub &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Portfolio V3 Project Hero -->
+  <section class="portfolio-hero" aria-labelledby="pfHeroHeading">
+    <div class="container pf-hero-grid">
+      <div class="pf-hero-copy">
+        <p class="pf-hero-kicker">Basketball E-Commerce</p>
+        <h1 id="pfHeroHeading" class="pf-hero-title">Basketball <em>Store</em></h1>
+        <p class="pf-hero-desc">
+          A basketball merchandise storefront and administration system featuring 12 product categories, catalog filtering, a shopping cart, order workflows, and PHP/MySQL backend security work. Browse the storefront directly or launch the guided walkthrough.
+        </p>
+      </div>
+      <aside class="pf-hero-meta" aria-label="Project summary">
+        <div class="pf-meta-item">
+          <span class="pf-meta-label">Stack</span>
+          <span class="pf-meta-value">PHP &middot; MySQL &middot; Vanilla JS</span>
+        </div>
+        <div class="pf-meta-item">
+          <span class="pf-meta-label">Storefront</span>
+          <span class="pf-meta-value">Product Catalog &middot; Shopping Cart &middot; Order Preview</span>
+        </div>
+        <div class="pf-meta-item">
+          <span class="pf-meta-label">Administration</span>
+          <span class="pf-meta-value">Inventory Overview &middot; Orders &middot; Backend Security</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Honest Portfolio & Non-Affiliation Disclosure Bar -->
+  <div class="demo-ribbon" role="region" aria-label="Simulation and non-affiliation disclosure">
+    <div class="container ribbon-inner">
+      <div class="ribbon-left">
+        <span class="ribbon-badge mono">STATIC DEMO</span>
+        <span>Browser preview with sample data &middot; <strong>Not affiliated with any sports league</strong> &middot; <strong>No live payments</strong></span>
+      </div>
+      <div class="ribbon-right">
+        <span class="ribbon-meta">Private PHP/MySQL backend &middot; Original SVG artwork</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Storefront Utility Header & Primary 6-Tab Navigation -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand-wordmark" href="#home" data-nav="home">
+        <span class="brand-box">BASKETBALL</span><span class="brand-tail">STORE</span>
+      </a>
+
+      <form class="header-search" id="topbar-search-form" role="search">
+        <label class="sr-only" for="topbar-search-input">Search basketball merchandise</label>
+        <input id="topbar-search-input" type="search" placeholder="Search jerseys, hoodies, sneakers, caps..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="header-tools">
+        <button type="button" class="btn btn-outline" id="account-trigger" aria-haspopup="dialog">
+          <span id="account-trigger-label">Demo Account</span>
+        </button>
+        <button type="button" class="btn btn-cart" id="cart-trigger" data-nav="cart" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span class="cart-pill mono" id="header-cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Storefront Navigation -->
+    <div class="nav-strip">
+      <div class="container">
+        <nav class="main-nav" role="tablist" aria-label="Basketball Store storefront sections">
+          <span class="nav-label mono">Storefront</span>
+          <button type="button" class="nav-tab active" role="tab" id="tab-home" aria-selected="true" aria-controls="view-home" data-view="home">1. Home</button>
+          <button type="button" class="nav-tab" role="tab" id="tab-shop" aria-selected="false" aria-controls="view-shop" data-view="shop" tabindex="-1">2. Shop Catalog</button>
+          <button type="button" class="nav-tab" role="tab" id="tab-cart" aria-selected="false" aria-controls="view-cart" data-view="cart" tabindex="-1">3. Shopping Cart</button>
+          <button type="button" class="nav-tab" role="tab" id="tab-checkout" aria-selected="false" aria-controls="view-checkout" data-view="checkout" tabindex="-1">4. Checkout Preview</button>
+          <button type="button" class="nav-tab" role="tab" id="tab-contact" aria-selected="false" aria-controls="view-contact" data-view="contact" tabindex="-1">5. Contact</button>
+          <button type="button" class="nav-tab" role="tab" id="tab-admin" aria-selected="false" aria-controls="view-admin" data-view="admin" tabindex="-1">6. Admin &amp; Security</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="container main-content">
+    <!-- Interactive Watch Tutorial Dock (Isolated Synthetic Session) -->
+    <section id="tutorialDock" class="tutorial-dock" aria-label="Guided tutorial controls" hidden>
+      <div class="tutorial-dock-top">
+        <div class="tutorial-meta">
+          <span id="tutorialStepBadge" class="tutorial-step-badge mono">Stage 1 / 10</span>
+          <span id="tutorialStateBadge" class="tutorial-state-badge mono">Playing</span>
+          <h2 id="tutorialStageTitle" class="tutorial-stage-title">Storefront Overview &amp; Featured Merchandise</h2>
+        </div>
+        <div class="tutorial-controls" role="group" aria-label="Tutorial playback controls">
+          <button id="btnTutPrev" class="tut-btn tut-btn-ghost" type="button">&larr; Previous</button>
+          <button id="btnTutPlayPause" class="tut-btn tut-btn-primary" type="button" aria-pressed="true">Pause</button>
+          <button id="btnTutNext" class="tut-btn tut-btn-ghost" type="button">Next &rarr;</button>
+          <button id="btnTutRestart" class="tut-btn tut-btn-ghost" type="button">Restart</button>
+          <button id="btnTutExit" class="tut-btn tut-btn-outline" type="button">Exit / Explore Manually</button>
+        </div>
+      </div>
+      <div class="tutorial-progress-track" role="progressbar" id="tutorialProgress" aria-label="Tutorial progress" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+        <div id="tutorialProgressFill" class="tutorial-progress-fill" style="width: 10%;"></div>
+      </div>
+      <p id="tutorialNarration" class="tutorial-narration" aria-live="polite"></p>
+      <div id="tutorialActionStatus" class="tutorial-action-status mono" role="status" aria-live="polite" hidden></div>
+    </section>
+    <div id="srAnnouncer" class="sr-only" aria-live="assertive"></div>
+
+    <!-- ==================== VIEW 1: HOME (EShopper Layout) ==================== -->
+    <section id="view-home" class="view-panel active" role="tabpanel" aria-labelledby="tab-home">
+      <div id="home-hero-layout" class="hero-layout">
+        <!-- Left Vertical 12-Category Rail -->
+        <aside class="category-rail" aria-label="Storefront product categories">
+          <div class="rail-header">Categories (12)</div>
+          <div class="rail-list" id="home-category-rail"></div>
+        </aside>
+
+        <!-- Right Interactive Hero Carousel -->
+        <div class="hero-carousel" aria-label="Featured top-selling merchandise">
+          <div class="hero-slide" id="hero-slide"></div>
+          <div class="hero-controls">
+            <button type="button" class="hero-arrow" id="hero-prev" aria-label="Previous featured product">&lsaquo;</button>
+            <div class="hero-dots" id="hero-dots" role="group" aria-label="Slide indicators"></div>
+            <button type="button" class="hero-arrow" id="hero-next" aria-label="Next featured product">&rsaquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Strip (Original EShopper Storefront Highlights) -->
+      <div id="home-highlights" class="highlights-grid">
+        <div class="highlight-card">
+          <strong>Product Catalog</strong>
+          <span>12 categories of jerseys, apparel, footwear &amp; gear</span>
+        </div>
+        <div class="highlight-card">
+          <strong>Original Vector Art</strong>
+          <span>Custom inline SVG product illustrations</span>
+        </div>
+        <div class="highlight-card">
+          <strong>Shopping Cart</strong>
+          <span>Inventory-aware quantities &amp; automatic order totals</span>
+        </div>
+        <div class="highlight-card">
+          <strong>Backend Security</strong>
+          <span>Prepared statements, CSRF &amp; upload guards in PHP/MySQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SHOP CATALOG ==================== -->
+    <section id="view-shop" class="view-panel" role="tabpanel" aria-labelledby="tab-shop" hidden>
+      <div id="shop-layout" class="shop-layout">
+        <aside id="shop-filter-sidebar" class="filter-sidebar card-panel" aria-label="Catalog filters">
+          <div class="filter-head">
+            <h2>Filter Catalog</h2>
+            <button type="button" class="btn-link" id="reset-filters-btn">Reset</button>
+          </div>
+
+          <div class="field-group">
+            <label for="filter-search">Product Name</label>
+            <input id="filter-search" type="search" placeholder="e.g. Jersey, Hoodie, Cap" />
+          </div>
+
+          <div class="field-group">
+            <label>Price Range ($)</label>
+            <div class="range-pair">
+              <input id="filter-price-min" type="number" min="0" step="1" placeholder="Min" aria-label="Minimum price" />
+              <input id="filter-price-max" type="number" min="0" step="1" placeholder="Max" aria-label="Maximum price" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Stock Range</label>
+            <div class="range-pair">
+              <input id="filter-stock-min" type="number" min="0" step="1" placeholder="Min" aria-label="Minimum stock" />
+              <input id="filter-stock-max" type="number" min="0" step="1" placeholder="Max" aria-label="Maximum stock" />
+            </div>
+          </div>
+
+          <fieldset class="field-group cat-fieldset">
+            <legend>Categories</legend>
+            <div class="cat-check-list" id="filter-categories"></div>
+          </fieldset>
+        </aside>
+
+        <div id="shop-results" class="shop-results">
+          <div id="shop-toolbar" class="shop-toolbar">
+            <div class="results-summary" id="shop-count">Showing 0 products</div>
+            <div class="sort-wrap">
+              <label for="shop-sort">Sort by</label>
+              <select id="shop-sort">
+                <option value="latest">Featured / Latest</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="stock_desc">Most In Stock</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid" id="shop-grid"></div>
+          <nav class="pagination-bar" id="shop-pagination" aria-label="Catalog pagination"></nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SHOPPING CART ==================== -->
+    <section id="view-cart" class="view-panel" role="tabpanel" aria-labelledby="tab-cart" hidden>
+      <div id="cart-layout" class="cart-layout">
+        <div id="cart-items-card" class="card-panel">
+          <div class="panel-title-row">
+            <h2>Shopping Cart</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th class="num">Unit Price</th>
+                  <th class="center">Quantity</th>
+                  <th class="num">Line Total</th>
+                  <th class="center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="cart-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside id="cart-summary-card" class="card-panel summary-card">
+          <h3>Cart Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">$0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <strong id="cart-shipping">$0.00</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Order Total</span>
+            <strong id="cart-total">$0.00</strong>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="proceed-checkout-btn">
+            Proceed To Order Preview
+          </button>
+          <p class="muted-note">Quantities respect available sample inventory. No payment is charged.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CHECKOUT PREVIEW & INVOICE ==================== -->
+    <section id="view-checkout" class="view-panel" role="tabpanel" aria-labelledby="tab-checkout" hidden>
+      <div class="notice-banner notice-warn">
+        <strong>Checkout Preview (No Payment Collected):</strong>
+        Payment card and IBAN inputs are intentionally omitted in this browser preview.
+        Submitting generates a local order receipt and updates sample inventory without transmitting personal data.
+      </div>
+
+      <div id="checkout-form-section" class="cart-layout">
+        <form id="checkout-form" class="card-panel">
+          <div class="panel-title-row">
+            <h2>Shipping Details (Demo)</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="fill-demo-checkout">Fill Sample Info</button>
+          </div>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="co-first">First Name *</label>
+              <input id="co-first" name="first_name" type="text" placeholder="Riley" required />
+            </div>
+            <div class="field-group">
+              <label for="co-last">Last Name *</label>
+              <input id="co-last" name="last_name" type="text" placeholder="Sample-Demo" required />
+            </div>
+            <div class="field-group">
+              <label for="co-email">Demo Email *</label>
+              <input id="co-email" name="email" type="email" placeholder="demo.shopper@example.invalid" required />
+            </div>
+            <div class="field-group">
+              <label for="co-mobile">Demo Phone *</label>
+              <input id="co-mobile" name="mobile" type="text" placeholder="+1 555-0100" required />
+            </div>
+            <div class="field-group">
+              <label for="co-addr1">Address Line 1 *</label>
+              <input id="co-addr1" name="address1" type="text" placeholder="100 Courtway Blvd" required />
+            </div>
+            <div class="field-group">
+              <label for="co-addr2">Address Line 2</label>
+              <input id="co-addr2" name="address2" type="text" placeholder="Apt 4B" />
+            </div>
+            <div class="field-group">
+              <label for="co-country">Country *</label>
+              <select id="co-country" name="country" required>
+                <option value="United States">United States</option>
+                <option value="Turkey">Turkey</option>
+                <option value="Canada">Canada</option>
+                <option value="United Kingdom">United Kingdom</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="co-city">City *</label>
+              <input id="co-city" name="city" type="text" placeholder="Sample City" required />
+            </div>
+            <div class="field-group">
+              <label for="co-state">State / Region *</label>
+              <input id="co-state" name="state" type="text" placeholder="CA" required />
+            </div>
+            <div class="field-group">
+              <label for="co-zip">ZIP Code *</label>
+              <input id="co-zip" name="zip" type="text" placeholder="90001" required />
+            </div>
+          </div>
+          <div class="payment-disabled-box">
+            <strong>Payment Mode:</strong> Order Preview Only &mdash; no payment, card, or IBAN details collected
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="place-order-btn">
+            Place Order Preview
+          </button>
+        </form>
+
+        <aside id="checkout-summary-card" class="card-panel summary-card">
+          <h3>Order Summary</h3>
+          <div id="checkout-summary-items"></div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="co-subtotal">$0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <strong id="co-shipping">$0.00</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <strong id="co-total">$0.00</strong>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Generated Order Preview Invoice Receipt -->
+      <div id="invoice-section" class="card-panel invoice-card" hidden>
+        <div class="panel-title-row">
+          <div>
+            <span class="tag-pill tag-ok">ORDER PREVIEW CONFIRMED</span>
+            <h2 style="margin-top: 6px;">Order Preview Receipt</h2>
+          </div>
+          <button type="button" class="btn btn-outline" id="invoice-back-shop">Continue Browsing</button>
+        </div>
+        <div id="invoice-body"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: CONTACT ==================== -->
+    <section id="view-contact" class="view-panel" role="tabpanel" aria-labelledby="tab-contact" hidden>
+      <div id="contact-layout" class="cart-layout">
+        <form id="contact-form" class="card-panel">
+          <div class="panel-title-row">
+            <h2>Customer Inquiries</h2>
+            <span class="tag-pill">Syncs to Local Admin Inbox</span>
+          </div>
+          <div class="field-group">
+            <label for="ct-name">Name *</label>
+            <input id="ct-name" type="text" placeholder="Casey Example" required />
+          </div>
+          <div class="field-group">
+            <label for="ct-email">Email *</label>
+            <input id="ct-email" type="email" placeholder="casey@example.invalid" required />
+          </div>
+          <div class="field-group">
+            <label for="ct-subject">Subject *</label>
+            <input id="ct-subject" type="text" placeholder="Sizing or catalog question" required />
+          </div>
+          <div class="field-group">
+            <label for="ct-message">Message *</label>
+            <textarea id="ct-message" rows="5" placeholder="Write a sample inquiry..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Demo Message</button>
+        </form>
+
+        <aside class="card-panel">
+          <h3>Storefront Info (Demo)</h3>
+          <p class="muted-note">
+            Submitting this form adds the message locally to the Admin inbox preview. Zero data leaves your browser.
+          </p>
+          <ul class="info-list">
+            <li><strong>Address:</strong> 100 Courtway Blvd, Sample City (Sample)</li>
+            <li><strong>Email:</strong> demo@example.invalid</li>
+            <li><strong>Phone:</strong> +1 555-0100 (Sample)</li>
+            <li><strong>PHP Backend:</strong> Prepared statements, CSRF protection &amp; output escaping</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: ADMIN PREVIEW & SECURITY AUDIT ==================== -->
+    <section id="view-admin" class="view-panel" role="tabpanel" aria-labelledby="tab-admin" hidden>
+      <div class="notice-banner notice-info">
+        <strong>Administration &amp; Backend Security:</strong>
+        Mirrors the PHP admin dashboard, order list, and customer inbox using local browser state. Metrics reflect sample session activity rather than real store revenue.
+      </div>
+
+      <div id="admin-overview-zone">
+      <div id="admin-kpi-strip" class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-lbl">Order Volume (Demo)</div>
+          <div class="kpi-val" id="adm-sales">$191.00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Orders</div>
+          <div class="kpi-val" id="adm-orders">1</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Stock Units</div>
+          <div class="kpi-val" id="adm-stock">571</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Inbox Messages</div>
+          <div class="kpi-val" id="adm-msgs">1</div>
+        </div>
+      </div>
+
+      <div id="admin-two-col" class="two-col">
+        <section id="admin-stock-card" class="card-panel">
+          <h3>Inventory Overview</h3>
+          <div class="bar-list" id="adm-category-bars"></div>
+        </section>
+
+        <section id="admin-orders-card" class="card-panel">
+          <h3>Orders &amp; Inquiries</h3>
+          <h4 class="sub-heading">Recent Orders</h4>
+          <div id="adm-orders-wrap" class="table-scroll table-compact">
+            <table class="clean-table">
+              <thead>
+                <tr><th>Order #</th><th>Customer</th><th class="num">Total</th><th>Est. Delivery</th></tr>
+              </thead>
+              <tbody id="adm-orders-body"></tbody>
+            </table>
+          </div>
+          <div id="admin-inbox-section" class="admin-inbox-section">
+            <h4 id="admin-inbox-heading" class="sub-heading" style="margin-top: 16px;">Customer Inquiries</h4>
+            <div id="adm-messages-wrap" class="table-scroll table-compact">
+              <table class="clean-table">
+                <thead>
+                  <tr><th>From</th><th>Subject</th><th>Message</th></tr>
+                </thead>
+                <tbody id="adm-messages-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+      </div>
+
+      <section id="admin-security-card" class="card-panel" style="margin-top: 18px;">
+        <div class="panel-title-row">
+          <h3>Backend Security (Private PHP/MySQL Repository)</h3>
+          <span class="tag-pill tag-ok">14/14 Static &amp; 17/17 CI Runtime Tests</span>
+        </div>
+        <div class="table-scroll">
+          <table class="clean-table">
+            <thead>
+              <tr><th>Security Area</th><th>Affected Files</th><th>Status</th><th>Remediation Detail</th></tr>
+            </thead>
+            <tbody id="adm-security-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="detail-close" aria-label="Close product detail">&times;</button>
+      <div class="detail-grid" id="detail-content"></div>
+      <div class="related-block">
+        <h4>You May Also Like</h4>
+        <div class="related-grid" id="detail-related"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Account Modal -->
+  <div class="modal-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" hidden>
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close" id="account-close" aria-label="Close demo account dialog">&times;</button>
+      <h3 id="account-modal-title">Demo Account</h3>
+      <p class="muted-note">Local browser preview only. Never enter real passwords or personal credentials.</p>
+      <div id="account-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Footer (Portfolio V3 Consistent Footer + Preserving HTML Codex CC-BY 4.0 Attribution) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://erturkeryavuz.netlify.app/" target="_blank" rel="noopener noreferrer">&larr; Back to Portfolio</a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="notices.html">Third-Party Notices</a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="THIRD-PARTY-NOTICES.md">Notices (Markdown)</a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/erturkeryavuz/basketball-store-demo" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+      <div class="footer-meta">
+        <strong>Basketball Store</strong> &middot; Portfolio Project by Ert&uuml;rk Eryavuz &middot;
+        Not affiliated with any league or brand &middot; Layout heritage adapted from EShopper by
+        <a href="https://htmlcodex.com" target="_blank" rel="noopener noreferrer">HTML Codex</a> (CC-BY 4.0).
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="artwork.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
