@@ -1,0 +1,38 @@
+{
+ "selftest": "removed term selftest",
+ "words": [
+  "031382c1f69129e64088",
+  "06d9950a98fcdefed764",
+  "08bb42a30ca57f3455e1",
+  "136c67657614311f3223",
+  "1f1a4d92af8fbe2e099d",
+  "213a8efd33e63d32c178",
+  "2b2d21089fbf200bee74",
+  "3331e4fa29caf47bbd59",
+  "4915cfa612e2980b50cb",
+  "499c6405d420266557c0",
+  "5326e61fd661a490d5c2",
+  "5dd95c98aff2e783a093",
+  "60705d930a9ed84f1171",
+  "6b7759eded7c9b728beb",
+  "793ff64f83b41b5d467a",
+  "79afcbc3d001a7fa6268",
+  "84b37a2e5ef9016a7b55",
+  "9cd14091471eaca1c6e8",
+  "a981394499023fcf6bf0",
+  "ef53f72f70f30be5e86e",
+  "fd8ed7f18b1dd5193560"
+ ],
+ "fragments": {
+  "7": [
+   "8d8ad77fc83711e21155"
+  ],
+  "9": [
+   "29a893ea1902c04e23ba"
+  ]
+ },
+ "files": [
+  "0824cce42b6ab967fd7f5e85d70a1a845ce877288db19b66e42b96e0a8e09549",
+  "5dd7ed87a9d716768cab988b6702f55bda97b0b4a19bc6e58976a1dc2a95b6cf"
+ ]
+}
