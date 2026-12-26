@@ -27,6 +27,15 @@ EXPECTED_DOCS_FILES = {
     "app.js",
     "artwork.js",
     "data.js",
+    "favicon.ico",
+    "favicon.svg",
+    "social-preview.png",
+    "favicon.ico",
+    "favicon.svg",
+    "social-preview.png",
+    "favicon.ico",
+    "favicon.svg",
+    "social-preview.png",
     "index.html",
     "notices.html",
     "styles.css",
@@ -39,10 +48,13 @@ FORBIDDEN_EXTS = {
 
 FORBIDDEN_DIRS = ("storefront", "admin_panel", "admin_template", "database")
 
-# Exact two-file authorized exception for original portfolio showcase artwork outside docs/
+# Exact authorized exceptions: the two covers and the published link-preview image
 AUTHORIZED_ARTWORK_PNGS = {
     "media/basketball-store-readme-hero.png": (1600, 900),
     "media/basketball-store-social-preview.png": (1280, 640),
+    "docs/social-preview.png": (1280, 640),
+    "docs/social-preview.png": (1280, 640),
+    "docs/social-preview.png": (1280, 640),
 }
 
 AUTHORIZED_ARTWORK_SVGS = {

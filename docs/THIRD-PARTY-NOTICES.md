@@ -17,10 +17,12 @@ This static portfolio showcase (`docs/`) is an independent student e-commerce de
 ## 3. Original Product Illustrations (Zero Copied Retail Photos)
 
 - All 14 product illustrations rendered in `docs/` are **original vector SVG graphics** authored specifically for this showcase in `docs/artwork.js`.
-- **None** of the 28 commercial retail product photographs tracked in the legacy PHP directories (`storefront/images/` and `admin_panel/images/`) are copied, embedded, or referenced by `docs/`.
-- **None** of the legacy 2013 Jumpstart Themes Canvas Admin template files (`admin_panel/admin_template/`) are copied into `docs/`.
+- No retail product photographs, brand logos, or third-party admin template files are included in `docs/`.
 
 ## 4. Synthetic Data & Simulation Boundary
 
-- All 14 products, illustrative prices, simulated stock quantities, sample orders (`DEMO-ORDER-0001`), and demo accounts (`@example.invalid`) in `docs/data.js` and `database/seed_demo.sql` are **100% synthetic**. Some product names, colours, jersey numbers, the sample user, and the private folder name shown here as `storefront/` were changed for this public demo.
+- All 14 products, illustrative prices, simulated stock quantities, sample orders (`DEMO-ORDER-0001`), and demo accounts (`@example.invalid`) in `docs/data.js` and `database/seed_demo.sql` are **100% synthetic**. Backend file paths shown in the demo are for orientation only; the backend source is private.
 - Checkout operates purely in client-side simulation mode with **zero payment collection, zero card inputs, and zero external backend transmission**.
+
+## 5. Licence Status
+No open-source licence is granted for the original work in this repository; all rights reserved. The third-party material listed above keeps its own licence.

@@ -1,7 +1,6 @@
 /* Basketball Store Synthetic Portfolio Showcase Data
  * Matches the exact 12 storefront categories from `storefront/left_sidebar.php`
- * and is based on the 14 synthetic SKUs from `database/seed_demo.sql`; some product names, colours,
- * jersey numbers, the sample user, and private folder names were changed for this public demo.
+ * and uses 14 synthetic products. The backend source is private.
  * Zero real customer records, zero live payments, zero league, team, or brand trademarks.
  */
 window.BASKETBALL_STORE_DATA = {

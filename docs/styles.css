@@ -65,7 +65,7 @@
 }
 
 :root {
-  /* Portfolio V3 Shared Foundation */
+  /* Shared Foundation */
   --bg: #101113;
   --surface: #16181d;
   --surface-elev: #1c1e22;
@@ -186,7 +186,7 @@ code {
   padding: 0 22px;
 }
 
-/* ==================== PORTFOLIO V3 TOPBAR ==================== */
+/* ==================== TOPBAR ==================== */
 .portfolio-topbar {
   background: rgba(16, 17, 19, 0.92);
   border-bottom: 1px solid var(--border);
@@ -350,7 +350,7 @@ code {
   color: #ffffff;
 }
 
-/* ==================== EDITORIAL PORTFOLIO V3 HERO ==================== */
+/* ==================== HERO ==================== */
 .portfolio-hero {
   padding: 28px 0 22px;
   border-bottom: 1px solid var(--border);
@@ -1710,7 +1710,7 @@ textarea:focus-visible {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
-/* ==================== PORTFOLIO V3 FOOTER ==================== */
+/* ==================== FOOTER ==================== */
 .site-footer {
   background: #0c0d10;
   border-top: 1px solid var(--border);
